@@ -1,6 +1,6 @@
 # Which orders should a delivery team review first?
 
-[中文说明](README.zh-CN.md) · [English report](Report.html) · [Slides](Delivery.pptx) · [Bilingual dashboard](docs/index.html)
+[中文说明](README.zh-CN.md) · [English report](https://angelblue1119.github.io/olist-delivery-risk/report.html) · [Slides](Delivery.pptx) · [Bilingual dashboard](https://angelblue1119.github.io/olist-delivery-risk/)
 
 **Python · Supply chain analytics · scikit-learn · Monte Carlo simulation**
 

@@ -1,8 +1,8 @@
 # 巴西电商配送延误分析
 
-[English](README.md) · [中英文互动看板](docs/index.html)
+[English](README.md) · [中英文互动看板](https://angelblue1119.github.io/olist-delivery-risk/)
 
-![每日核查约 10% 时四种策略识别的迟到订单数量](comparison.svg) · [英文报告](Report.html) · [英文演示](Delivery.pptx)
+![每日核查约 10% 时四种策略识别的迟到订单数量](comparison.svg) · [英文报告](https://angelblue1119.github.io/olist-delivery-risk/report.html) · [英文演示](Delivery.pptx)
 
 每天只能核查约 10% 的订单时，应该先查哪一笔？将最短承诺时限优先、逻辑回归、随机森林和随机抽查放在相同的每日工作量下比较。
 
