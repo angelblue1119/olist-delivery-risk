@@ -1,6 +1,8 @@
 # 巴西电商配送延误分析
 
-[English](README.md) · [中文交互看板](Dashboard.html) · [英文报告](Report.html) · [英文演示](Delivery.pptx)
+[English](README.md) · [中英文互动看板](docs/index.html)
+
+![每日核查约 10% 时四种策略识别的迟到订单数量](comparison.svg) · [英文报告](Report.html) · [英文演示](Delivery.pptx)
 
 每天只能核查约 10% 的订单时，应该先查哪一笔？将最短承诺时限优先、逻辑回归、随机森林和随机抽查放在相同的每日工作量下比较。
 
@@ -14,6 +16,6 @@
 
 商品行先按订单合并，同一订单只计一次。按自然日比较签收和承诺日期。使用 2018 年 5 月前下单且 6 月前送达的 71,023 笔订单训练，按下单日分配核查名额。假设下单时已经知道承诺日期。只分析最终送达订单，不能代表取消或丢失订单。
 
-从 [Olist 原始数据页](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) 下载 ZIP，按[英文首页](README.md)运行分析和核验脚本。分析会更新 CSV 和 JSON，网页和幻灯片保留本次结果。下载仓库并解压后，用浏览器打开 Dashboard.html 即可筛选。
+从 [Olist 原始数据页](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) 下载 ZIP，按[英文首页](README.md)运行分析和核验脚本。分析会更新 CSV 和 JSON，网页和幻灯片保留本次结果。下载仓库并解压后，用浏览器打开 docs/index.html，点击右上角“中文”即可切换语言。可用 python build_site.py 从汇总表重新生成看板和对比图。
 
-本项目基于匿名公开数据，使用 AI 辅助编码、分析和撰写。没有企业合作或上线记录。原始订单未收入仓库。
+本项目基于匿名公开数据，使用 AI 辅助编码、分析和撰写。没有企业合作或上线记录。原始订单未收入仓库。Olist 原始数据及本项目中经合并、筛选、汇总与模拟生成的衍生数据和图表适用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。

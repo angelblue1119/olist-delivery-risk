@@ -1,6 +1,10 @@
 # Which orders should a delivery team review first?
 
-[中文说明](README.zh-CN.md) · [English report](Report.html) · [Slides](Delivery.pptx) · [Interactive dashboard](Dashboard.html)
+[中文说明](README.zh-CN.md) · [English report](Report.html) · [Slides](Delivery.pptx) · [Bilingual dashboard](docs/index.html)
+
+**Python · Supply chain analytics · scikit-learn · Monte Carlo simulation**
+
+![Daily review comparison showing 154 late orders found with shortest promise, 124 with logistic regression, 88 with random forest and 67.1 on average at random](comparison.svg)
 
 A Brazilian e-commerce team has enough time to review one order in ten each day. Would a machine learning model find more late deliveries than a simple rule?
 
@@ -30,10 +34,11 @@ Download the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.c
 python -m pip install -r requirements.txt
 python analysis.py /path/to/olist.zip
 python check.py
+python build_site.py
 ```
 
-The analysis overwrites the CSV and JSON outputs. The report, slides and Chinese dashboard are frozen snapshots. Download the repository, then open the HTML files in a browser for offline viewing.
+The analysis overwrites the CSV and JSON outputs. The site builder reads the aggregate files and refreshes the comparison chart and bilingual dashboard for this study. Open `docs/index.html` locally. The report, slides and original Chinese dashboard are static snapshots. For GitHub Pages, use the `main` branch and `/docs` directory.
 
 ## Provenance
 
-Educational portfolio study of public, anonymized data from Olist. AI assisted with code, analysis and writing. No affiliation with Olist. No production deployment or independently verified business impact. Original data remain subject to the source terms.
+Educational portfolio study of public, anonymized data from Olist. AI assisted with code, analysis and writing. No affiliation with Olist. No production deployment or independently verified business impact. The [source dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and the adapted data and charts in this project are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Changes include joins, filtering, derived variables, aggregation and simulation. No raw order records are included.

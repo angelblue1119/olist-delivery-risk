@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Olist | Delivery risk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132f36;background:#f6f5ee;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,nav,article,footer{width:min(1080px,90%);margin:auto}header{background:#102c34;color:#fffdf5;padding:26px 0 48px}nav,.line,.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}nav{font:bold 14px monospace;letter-spacing:2px;color:#9adccb;border-bottom:1px solid #42616a;padding-bottom:18px}button,select{cursor:pointer;font:inherit;padding:8px 13px;background:#fff;border:1px solid #becdc8;color:#16373b;border-radius:6px}button.active{color:white;background:#03685a;border-color:#03685a}h1{font:normal clamp(35px,5vw,60px)/1.15 Georgia,serif;max-width:870px;margin:40px 0 20px}h2{font-size:24px;margin:0}p{max-width:790px}header p{color:#c6dddd;font-size:18px}section{padding:34px 0;border-bottom:1px solid #c3cfca}.chart{margin:28px 0}.row{display:grid;align-items:center;gap:12px;grid-template-columns:190px 1fr 68px;margin:16px 0}.track{background:#e3e9e4}.bar{height:25px;background:#5a9091}.row:first-child .bar{background:#007260}.row:last-child .bar{background:#92a3a6}.row b{text-align:right}strong{color:#03685a}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.stats b{display:block;font-size:clamp(24px,4vw,38px);color:#03685a}.tools{justify-content:flex-start;margin:20px 0}small,footer{color:#466367;font-size:14px}footer{padding:26px 0}a{color:#03685a}label{display:grid;gap:5px}summary{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #df9540}@media(max-width:620px){.row{grid-template-columns:108px 1fr 53px;gap:6px;font-size:14px}.stats{font-size:13px;gap:5px}select{max-width:145px}nav{letter-spacing:0}header{padding-bottom:20px}}
+</style>
+<header><nav>OLIST / BRAZIL · 2018<button id="lang">中文</button></nav><article><h1 id="title"></h1><p id="intro"></p></article></header>
+<main><section><div class="line"><h2 id="h"></h2><div id="caps"></div></div><div id="bars" class="chart"></div><div id="stats" class="stats" aria-live="polite"></div><p id="note"></p><small id="method"></small></section>
+<section><h2 id="h2"></h2><div class="tools"><label><span id="to"></span><select id="state"></select></label><label><span id="route"></span><select id="lane"></select></label><label><span id="promise"></span><select id="win"></select></label><button id="reset"></button></div><strong id="summary" aria-live="polite"></strong><div class="chart" id="months"></div><small id="hint"></small></section>
+<section><details><summary id="limits"></summary><p id="caveat"></p></details></section></main>
+<footer><a href="report.html">English report</a> · <a href="https://github.com/angelblue1119/olist-delivery-risk">GitHub</a> · <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Data by Olist</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><br>Aggregated and modeled for an AI-assisted educational study. No affiliation with Olist.</footer>
+<script>
+const rows=DATA_ROWS,budgets=BUDGETS,$=id=>document.getElementById(id),pct=n=>(100*n).toFixed(2)+'%',fmt=n=>n.toLocaleString('en-US')
+let zh=false,cap=10
+const tr=(en,cn)=>zh?cn:en, put=(id,en,cn)=>$(id).textContent=tr(en,cn)
+function bar(label,width,val){return '<div class="row"><span>'+label+'</span><div class="track"><div class="bar" style="width:'+width+'%"></div></div><b>'+val+'</b></div>'}
+function compare(){
+ const b=budgets[cap],n=b.Shortest
+ $('caps').innerHTML=Object.keys(budgets).map(k=>'<button type="button" aria-pressed="'+(k==cap)+'" class="'+(k==cap?'active':'')+'" value="'+k+'">'+k+'%</button>').join(' ')
+ const v=[n,b.Logistic,b.Forest,b.random],names=tr(['Shortest promise','Logistic regression','Random forest','Random average'],['最短承诺优先','逻辑回归','随机森林','随机平均'])
+ $('bars').innerHTML=v.map((x,i)=>bar(names[i],100*x/Math.max(...v),i===3?x.toFixed(1):x)).join('')
+ $('stats').innerHTML=[fmt(b.checks),pct(n/b.checks),pct(n/672)].map((x,i)=>'<div><b>'+x+'</b>'+tr(['Orders checked','Precision','Late orders covered'],['核查单数','核查命中率','迟到单覆盖率'])[i]+'</div>').join('')
+ put('note','The shortest-promise rule finds '+n+' late orders, '+(n-b.Logistic)+' more than logistic regression. It misses '+(672-n)+'.','最短承诺优先识别出 '+n+' 笔迟到单，比逻辑回归多 '+(n-b.Logistic)+' 笔，仍漏掉 '+(672-n)+' 笔。')
+}
+function filter(){
+ const g=rows.filter(x=>(!$('state').value||x[1]===$('state').value)&&(!$('lane').value||Number(x[2])===Number($('lane').value))&&(!$('win').value||x[3]===$('win').value))
+ const sum=(a,j)=>a.reduce((s,x)=>s+x[j],0),n=sum(g,4),l=sum(g,5)
+ $('summary').textContent=n?fmt(n)+tr(' orders · ',' 单 · ')+l+tr(' late · ',' 单迟到 · ')+pct(l/n):tr('No orders in this group','该组合无订单')
+ const data=[6,7,8].map(m=>g.filter(x=>+x[0]===m)),r=data.map(a=>sum(a,5)/sum(a,4)||0)
+ $('months').innerHTML=data.map((a,i)=>bar(tr(['Jun','Jul','Aug'][i],(i+6)+'月')+' · '+fmt(sum(a,4)),100*r[i]/Math.max(.0001,...r),a.length?pct(r[i]):'—')).join('')
+}
+function render(){
+ document.documentElement.lang=zh?'zh-CN':'en'
+ put('lang','中文','English');put('title','Which deliveries deserve a closer look?','哪些订单值得优先核查？')
+ put('intro','Compare daily review strategies across 18,603 orders placed in June–August 2018. Of those, 672 arrived after the promised date.','对比不同核查策略。2018 年 6 至 8 月下单的 18,603 笔有效送达订单中，672 笔超过承诺日期。')
+ put('h','Late orders found by daily budget','每日核查比例与迟到单识别数')
+ put('method','All methods receive equal daily quotas. Random review averages 2,000 simulations. The three metrics describe the shortest-promise rule.','各策略每天核查同样多的订单，随机对照取 2,000 次模拟平均值。三项指标均针对最短承诺规则。')
+ put('h2','Monthly late rates by segment','分组查看每月迟到率');put('to','Destination state','收件州');put('route','Route','配送路径');put('promise','Promised days','承诺天数');put('reset','Reset filters','重置筛选')
+ for(const [id,choices] of [['state',[...new Set(rows.map(x=>x[1]))].sort().map(x=>[x,x])],['lane',[['1',tr('Interstate','跨州')],['0',tr('Within state','州内')]]],['win',['1-14','15-21','22+'].map(x=>[x,x])]]){
+ const el=$(id),v=el.value;el.replaceChildren(new Option(tr('All','全部'),''),...choices.map(([a,b])=>new Option(b,a)));el.value=v;el.onchange=filter}
+ put('hint','Filters affect this section only. Labels show monthly order counts. Bars scale to the highest rate in the selection. Small groups are volatile.','筛选只影响本区。月份旁为样本数，条形按选中范围最高迟到率缩放。小样本结果容易波动。')
+ put('limits','Study limits and next test','研究局限与下一步')
+ put('caveat','Only completed deliveries are included. We added the shortest-promise rule after seeing the model results. Validate it on a fresh period and randomize outreach before estimating any reduction in delays.','样本仅含实际送达订单。最短承诺规则是在观察模型结果后加入的。需用新时段数据复核，并随机分配干预后才能估计实际减少的延误。')
+ compare();filter()
+}
+$('caps').onclick=e=>{if(e.target.value){cap=+e.target.value;compare()}}
+$('reset').onclick=()=>{for(const k of ['state','lane','win'])$(k).value='';filter()}
+$('lang').onclick=()=>{zh=!zh;render()};render()
+</script></html>
