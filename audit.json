@@ -1,0 +1,14 @@
+{
+  "raw": 99441,
+  "items": 112650,
+  "delivered": 96478,
+  "missing_end": 8,
+  "missing_items": 0,
+  "sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+  "valid": 96470,
+  "train": 71023,
+  "train_late": 5331,
+  "test": 18603,
+  "late": 672,
+  "test_raw": 18971
+}

@@ -1,0 +1,8 @@
+*.zip
+.venv/
+__pycache__/
+*.pyc
+.env*
+raw/
+olist_*.csv
+.DS_Store
